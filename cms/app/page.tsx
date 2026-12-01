@@ -1422,14 +1422,17 @@ const DEFAULT_DEVELOPER_CARDS: DeveloperCardItem[] = [
 ];
 
 const getApiBaseUrl = () => {
+  if (process.env.NEXT_PUBLIC_API_URL) return process.env.NEXT_PUBLIC_API_URL;
   if (typeof window !== 'undefined') return `http://${window.location.hostname}:8000/api`;
-  return 'http://:8000/api';
+  return 'http://127.0.0.1:8000/api';
 };
 const getSyncBaseUrl = () => {
   if (typeof window !== 'undefined') return '/api/cms-sync';
-  return 'http://127.0.0.1:3002/api/cms-sync';
+  return `http://127.0.0.1:${process.env.PORT || 3001}/api/cms-sync`;
 };
-const API_BASE_URL = typeof window !== 'undefined' ? `http://${window.location.hostname}:8000/api` : 'http://127.0.0.1:8000/api';
+const API_BASE_URL =
+  process.env.NEXT_PUBLIC_API_URL ||
+  (typeof window !== 'undefined' ? `http://${window.location.hostname}:8000/api` : 'http://127.0.0.1:8000/api');
 
 interface AmenityManagementItem {
   id: string;

@@ -146,7 +146,8 @@ export default function RichTextSummernote({
     try {
       const formData = new FormData();
       formData.append('file', file);
-      const res = await fetch('http://127.0.0.1:8000/api/upload', {
+      const apiBase = process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:8000/api';
+      const res = await fetch(`${apiBase}/upload`, {
         method: 'POST',
         body: formData,
       });
